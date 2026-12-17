@@ -327,3 +327,915 @@
       border-radius: 0 10px 10px 0;
       font-size: 0.88rem;
     }
+
+    .warn-box {
+      margin-top: 12px;
+      background: #fef2f2;
+      border-left: 3.5px solid #ef4444;
+      color: #991b1b;
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Visual Diagram Helpers for Appliances */
+    .diagram-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .diagram-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .diagram-badge {
+      display: inline-block;
+      width: 22px;
+      height: 22px;
+      line-height: 22px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .diagram-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Interactive Checkout Checklist */
+    .checklist {
+      list-style: none !important;
+      padding-left: 0 !important;
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 11px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .check-item.checked {
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
+      text-decoration: line-through;
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    .check-item.checked .check-box {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    /* Footer & Floating Emergency Call */
+    .footer-card {
+      text-align: center;
+      padding: 20px 16px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .floating-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px;
+      z-index: 99;
+    }
+
+    .floating-inner {
+      max-width: 600px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .call-btn {
+      flex: 1;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(224, 122, 95, 0.3);
+    }
+
+    .top-btn {
+      background: #f1f5f9;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0 16px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    /* Language Visibility Control */
+    [data-lang] { display: none; }
+    body.lang-ko [data-lang="ko"] { display: block; }
+    body.lang-en [data-lang="en"] { display: block; }
+    body.lang-cn [data-lang="cn"] { display: block; }
+    body.lang-jp [data-lang="jp"] { display: block; }
+
+    span[data-lang], a[data-lang] { display: none; }
+    body.lang-ko span[data-lang="ko"], body.lang-ko a[data-lang="ko"] { display: inline-flex; }
+    body.lang-en span[data-lang="en"], body.lang-en a[data-lang="en"] { display: inline-flex; }
+    body.lang-cn span[data-lang="cn"], body.lang-cn a[data-lang="cn"] { display: inline-flex; }
+    body.lang-jp span[data-lang="jp"], body.lang-jp a[data-lang="jp"] { display: inline-flex; }
+  </style>
+</head>
+<body class="lang-ko">
+
+<header>
+  <div class="header-top">
+    <div class="brand">
+      <h1>RAON STAY SEOMYEON</h1>
+      <p>
+        <span data-lang="ko">편안한 휴식을 위한 숙박 이용 안내 가이드북</span>
+        <span data-lang="en">Guest Guidebook for Your Comfortable Stay</span>
+        <span data-lang="cn">舒适住宿使用指南</span>
+        <span data-lang="jp">快適なご滞在のためのご案内</span>
+      </p>
+    </div>
+  </div>
+  <nav class="lang-tabs" aria-label="Language Selector">
+    <button class="lang-btn active" onclick="setLang('ko', this)">한국어</button>
+    <button class="lang-btn" onclick="setLang('en', this)">English</button>
+    <button class="lang-btn" onclick="setLang('cn', this)">中文</button>
+    <button class="lang-btn" onclick="setLang('jp', this)">日本語</button>
+  </nav>
+</header>
+
+<!-- Quick Jump Navigation -->
+<div class="quick-nav">
+  <a href="#step-1" class="nav-pill">
+    <span data-lang="ko">⏰ 입퇴실</span>
+    <span data-lang="en">⏰ Check-in/Out</span>
+    <span data-lang="cn">⏰ 入退房</span>
+    <span data-lang="jp">⏰ チェックイン</span>
+  </a>
+  <a href="#step-2" class="nav-pill">
+    <span data-lang="ko">📺 TV 미러링</span>
+    <span data-lang="en">📺 TV Mirroring</span>
+    <span data-lang="cn">📺 电视镜像</span>
+    <span data-lang="jp">📺 TVミラーリング</span>
+  </a>
+  <a href="#step-3" class="nav-pill">
+    <span data-lang="ko">❄️ 냉난방기</span>
+    <span data-lang="en">❄️ A/C & Heat</span>
+    <span data-lang="cn">❄️ 空调地暖</span>
+    <span data-lang="jp">❄️ 冷暖房</span>
+  </a>
+  <a href="#step-4" class="nav-pill">
+    <span data-lang="ko">🍳 인덕션</span>
+    <span data-lang="en">🍳 Induction</span>
+    <span data-lang="cn">🍳 电磁炉</span>
+    <span data-lang="jp">🍳 IH調理器</span>
+  </a>
+  <a href="#step-5" class="nav-pill">
+    <span data-lang="ko">♨️ 족욕탕</span>
+    <span data-lang="en">♨️ Foot Bath</span>
+    <span data-lang="cn">♨️ 泡脚池</span>
+    <span data-lang="jp">♨️ 足湯</span>
+  </a>
+  <a href="#step-8" class="nav-pill">
+    <span data-lang="ko">🧺 세탁/건조기</span>
+    <span data-lang="en">🧺 Laundry</span>
+    <span data-lang="cn">🧺 洗衣烘干</span>
+    <span data-lang="jp">🧺 洗濯・乾燥</span>
+  </a>
+  <a href="#step-9" class="nav-pill">
+    <span data-lang="ko">✅ 퇴실준비</span>
+    <span data-lang="en">✅ Check-out</span>
+    <span data-lang="cn">✅ 退房准备</span>
+    <span data-lang="jp">✅ 退室準備</span>
+  </a>
+  <a href="#step-10" class="nav-pill">
+    <span data-lang="ko">🧳 짐보관</span>
+    <span data-lang="en">🧳 Luggage</span>
+    <span data-lang="cn">🧳 行李寄存</span>
+    <span data-lang="jp">🧳 荷物預かり</span>
+  </a>
+</div>
+
+<main>
+  <!-- Wi-Fi Quick Card -->
+  <section class="wifi-card" aria-label="Wi-Fi Information">
+    <div class="wifi-header">
+      <div class="wifi-badge">📶 Wi-Fi ZONE</div>
+      <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">5G High-Speed</span>
+    </div>
+    <div class="wifi-info">
+      <div class="wifi-row">
+        <span class="label">Network (ID)</span>
+        <code>KT_GiGA_5G_FC7A</code>
+      </div>
+      <div class="wifi-row">
+        <span class="label">Password (PW)</span>
+        <code id="wifi-pw">faef9kc703</code>
+      </div>
+    </div>
+    <button class="copy-btn" id="copy-wifi-btn" onclick="copyWifi()">
+      <span data-lang="ko">📋 와이파이 비밀번호 복사하기</span>
+      <span data-lang="en">📋 Copy Wi-Fi Password</span>
+      <span data-lang="cn">📋 复制 Wi-Fi 密码</span>
+      <span data-lang="jp">📋 Wi-Fiパスワードをコピー</span>
+    </button>
+  </section>
+
+  <!-- STEP 01 -->
+  <article class="step-card open" id="step-1">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">🔑</div>
+        <div>
+          <span class="step-num">STEP 01</span>
+          <h2 class="step-title">
+            <span data-lang="ko">체크인 & 체크아웃</span>
+            <span data-lang="en">Check-in & Check-out</span>
+            <span data-lang="cn">入住与退房时间</span>
+            <span data-lang="jp">チェックイン・アウト</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <ul>
+          <li><strong>체크인:</strong> 오후 4:00 (도어락 비밀번호 문자 발송)</li>
+          <li><strong>체크아웃:</strong> 오전 11:00 (다음 투숙객을 위해 퇴실 시간을 준수해 주세요)</li>
+        </ul>
+      </div>
+      <div data-lang="en">
+        <ul>
+          <li><strong>Check-in:</strong> 4:00 PM (Door lock code sent via message)</li>
+          <li><strong>Check-out:</strong> 11:00 AM (Please strictly respect the check-out time)</li>
+        </ul>
+      </div>
+      <div data-lang="cn">
+        <ul>
+          <li><strong>入住时间:</strong> 下午 4:00（门锁密码将通过短信/消息发送）</li>
+          <li><strong>退房时间:</strong> 上午 11:00（为了下一位客人的入住，请准时退房）</li>
+        </ul>
+      </div>
+      <div data-lang="jp">
+        <ul>
+          <li><strong>チェックイン:</strong> 午後 4:00（暗証番号はメッセージにて送信いたします）</li>
+          <li><strong>チェックアウト:</strong> 午前 11:00（時間厳守をお願いいたします）</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 02 -->
+  <article class="step-card" id="step-2">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">📺</div>
+        <div>
+          <span class="step-num">STEP 02</span>
+          <h2 class="step-title">
+            <span data-lang="ko">TV 미러링 사용법</span>
+            <span data-lang="en">TV Mirroring Guide</span>
+            <span data-lang="cn">电视镜像使用指南</span>
+            <span data-lang="jp">テレビミラーリングの使い方</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <ol>
+          <li>상단의 객실 <strong>Wi-Fi(KT_GiGA_5G_FC7A)</strong>에 먼저 연결합니다.</li>
+          <li>스마트폰에 <strong>Google Home</strong> 앱을 설치하고 실행합니다.</li>
+          <li>Google Home 앱 기기 목록에서 <strong>TV</strong>를 선택합니다.</li>
+          <li><strong>화면 전송(Cast)</strong> 버튼을 누릅니다.</li>
+          <li>TV 화면에서 연결을 승인하면 스마트폰 화면이 TV에 나타납니다.</li>
+        </ol>
+      </div>
+      <div data-lang="en">
+        <ol>
+          <li>Connect your phone to the room <strong>Wi-Fi (KT_GiGA_5G_FC7A)</strong> first.</li>
+          <li>Install and open the <strong>Google Home</strong> app on your smartphone.</li>
+          <li>Select the <strong>TV</strong> from the device list in the app.</li>
+          <li>Tap the <strong>Cast my screen</strong> button.</li>
+          <li>Approve the connection on the TV to mirror your phone screen.</li>
+        </ol>
+      </div>
+      <div data-lang="cn">
+        <ol>
+          <li>请先将手机连接至客房 <strong>Wi-Fi (KT_GiGA_5G_FC7A)</strong>。</li>
+          <li>在手机上安装并打开 <strong>Google Home</strong> 应用。</li>
+          <li>在 Google Home 应用中选择 <strong>电视 (TV)</strong>。</li>
+          <li>点击 <strong>投射屏幕 (Cast)</strong> 按钮。</li>
+          <li>在电视上批准连接后，手机画面即可投屏至电视。</li>
+        </ol>
+      </div>
+      <div data-lang="jp">
+        <ol>
+          <li>まず客室の <strong>Wi-Fi (KT_GiGA_5G_FC7A)</strong> に接続してください。</li>
+          <li>スマホに <strong>Google Home</strong> アプリをインストールして開きます。</li>
+          <li>Google Home アプリのデバイス一覧から <strong>テレビ</strong> を選択します。</li>
+          <li><strong>画面をキャスト</strong> ボタンを押してください。</li>
+          <li>テレビ側で接続を承認すると、スマホの画面がテレビに表示されます。</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 03 -->
+  <article class="step-card" id="step-3">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">❄️</div>
+        <div>
+          <span class="step-num">STEP 03</span>
+          <h2 class="step-title">
+            <span data-lang="ko">냉난방기 사용법</span>
+            <span data-lang="en">A/C & Heating Guide</span>
+            <span data-lang="cn">空调与地暖使用指南</span>
+            <span data-lang="jp">冷暖房の使い方</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div class="diagram-grid">
+        <div class="diagram-item">
+          <span class="diagram-badge">1</span>
+          <span class="diagram-label">⏻ 전원 (Power)</span>
+        </div>
+        <div class="diagram-item">
+          <span class="diagram-badge">2</span>
+          <span class="diagram-label">🔄 모드 (Mode)</span>
+        </div>
+        <div class="diagram-item">
+          <span class="diagram-badge">3</span>
+          <span class="diagram-label">🌡️ 온도 (+/-)</span>
+        </div>
+      </div>
+      <div data-lang="ko">
+        <ol>
+          <li><strong>① 전원 버튼(주황색 아이콘):</strong> 냉난방기 전원을 켜거나 끕니다.</li>
+          <li><strong>② 모드:</strong> 운전 모드(냉방, 난방, 제습, 송풍, 자동)를 변경합니다.</li>
+          <li><strong>③ 온도 (+/-):</strong> 희망 온도를 올리거나 내립니다.</li>
+        </ol>
+        <div class="info-box">💡 벽면 리모컨 좌측 상단의 <strong>위 3가지 버튼</strong>만으로 간편하게 조작하실 수 있습니다.</div>
+      </div>
+      <div data-lang="en">
+        <ol>
+          <li><strong>① Power button (Orange icon):</strong> Turns the A/C & heater on or off.</li>
+          <li><strong>② Mode:</strong> Switches operation modes (Cooling, Heating, Dry, Fan, Auto).</li>
+          <li><strong>③ Temperature (+/-):</strong> Raises or lowers the desired temperature.</li>
+        </ol>
+        <div class="info-box">💡 You can easily operate the unit using only the <strong>3 buttons</strong> on the top-left of the wall controller.</div>
+      </div>
+      <div data-lang="cn">
+        <ol>
+          <li><strong>① 电源按钮（橙色图标）：</strong> 开启或关闭空调。</li>
+          <li><strong>② 模式：</strong> 切换运行模式（制冷、制热、除湿、送风、自动）。</li>
+          <li><strong>③ 温度 (+/-)：</strong> 调高或调低设定温度。</li>
+        </ol>
+        <div class="info-box">💡 仅使用墙面控制器左上角的<strong>上述3个按钮</strong>即可轻松操作。</div>
+      </div>
+      <div data-lang="jp">
+        <ol>
+          <li><strong>① 電源ボタン（オレンジのアイコン）：</strong> エアコンのオン・オフを切り替えます。</li>
+          <li><strong>② モード：</strong> 運転モード（冷房、暖房、除湿、送風、自動）を変更します。</li>
+          <li><strong>③ 温度 (+/-)：</strong> 希望温度を上げたり下げたりします。</li>
+        </ol>
+        <div class="info-box">💡 壁リモコン左上の<strong>上記3つのボタンのみ</strong>で簡単にご操作いただけます。</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 04 -->
+  <article class="step-card" id="step-4">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">🍳</div>
+        <div>
+          <span class="step-num">STEP 04</span>
+          <h2 class="step-title">
+            <span data-lang="ko">인덕션 사용법</span>
+            <span data-lang="en">Induction Cooktop Guide</span>
+            <span data-lang="cn">电磁炉使用指南</span>
+            <span data-lang="jp">IHクッキングヒーターの使い方</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <ol>
+          <li><strong>전원 활성화:</strong> 전원 버튼을 길게 터치하여 잠금 버튼을 활성화합니다.</li>
+          <li><strong>잠금 해제:</strong> 잠금 버튼(🔒)을 3초간 길게 터치해 해제하면 전원 버튼이 점멸합니다.</li>
+          <li><strong>전원 켜기:</strong> 전원 버튼을 다시 길게 터치하여 전원을 켭니다.</li>
+          <li><strong>화력 조절:</strong> 사용할 화구(좌/우)의 <strong>+ / -</strong> 버튼을 터치해 화력을 조절합니다.</li>
+          <li><strong>전원 끄기:</strong> 사용 후 전원 버튼을 길게 터치하여 끕니다. (잔열 표시 LED가 일정 시간 점멸합니다)</li>
+        </ol>
+      </div>
+      <div data-lang="en">
+        <ol>
+          <li><strong>Activate:</strong> Press and hold the Power button to activate the Lock button.</li>
+          <li><strong>Unlock:</strong> Press and hold the Lock button (3 sec) to unlock; the Power button will blink.</li>
+          <li><strong>Power On:</strong> Press and hold the Power button again to turn the cooktop on.</li>
+          <li><strong>Heat Control:</strong> Touch the <strong>+ / -</strong> buttons on your desired burner (Left/Right) to adjust heat.</li>
+          <li><strong>Power Off:</strong> Press and hold the Power button to turn off. (The residual heat LED will blink for a while)</li>
+        </ol>
+      </div>
+      <div data-lang="cn">
+        <ol>
+          <li><strong>激活电源：</strong> 长按电源键以激活锁定键。</li>
+          <li><strong>解除锁定：</strong> 长按锁定键（3秒）解锁，电源键将开始闪烁。</li>
+          <li><strong>开启电源：</strong> 再次长按电源键即可正式开机。</li>
+          <li><strong>调节火力：</strong> 触摸对应炉头（左/右）的 <strong>+ / -</strong> 按钮调节火力大小。</li>
+          <li><strong>关闭电源：</strong> 使用完毕后长按电源键关机。（余热指示灯会闪烁一段时间）</li>
+        </ol>
+      </div>
+      <div data-lang="jp">
+        <ol>
+          <li><strong>電源起動：</strong> 電源ボタンを長押しするとロックボタンが有効になります。</li>
+          <li><strong>ロック解除：</strong> ロックボタン（3秒）を長押しして解除すると、電源ボタンが点滅します。</li>
+          <li><strong>電源オン：</strong> 電源ボタンをもう一度長押しして電源を入れます。</li>
+          <li><strong>火力調節：</strong> 使用するバーナー（左/右）の <strong>+ / -</strong> ボタンで火力を調節します。</li>
+          <li><strong>電源オフ：</strong> 使用後は電源ボタンを長押しして切ります。（一定時間LEDが点滅します）</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 05 -->
+  <article class="step-card" id="step-5">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">♨️</div>
+        <div>
+          <span class="step-num">STEP 05</span>
+          <h2 class="step-title">
+            <span data-lang="ko">족욕탕 사용법</span>
+            <span data-lang="en">Foot Bath Guide</span>
+            <span data-lang="cn">泡脚池使用指南</span>
+            <span data-lang="jp">足湯の使い方</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <ul>
+          <li>배수 마개를 단단히 막고 따뜻한 온수를 받아주세요.</li>
+          <li>이용 후에는 반드시 마개를 열어 물을 완전히 빼주세요.</li>
+        </ul>
+      </div>
+      <div data-lang="en">
+        <ul>
+          <li>Close the drain stopper firmly and fill with warm water.</li>
+          <li>After use, please open the stopper and drain the water completely.</li>
+        </ul>
+      </div>
+      <div data-lang="cn">
+        <ul>
+          <li>请塞紧排水塞并注入温水。</li>
+          <li>使用完毕后，请务必拔开排水塞将水排尽。</li>
+        </ul>
+      </div>
+      <div data-lang="jp">
+        <ul>
+          <li>排水栓をしっかり閉めてから、お湯をためてください。</li>
+          <li>ご利用後は必ず栓を抜いて、お湯を完全に排水してください。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 06 -->
+  <article class="step-card" id="step-6">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">☕</div>
+        <div>
+          <span class="step-num">STEP 06</span>
+          <h2 class="step-title">
+            <span data-lang="ko">커피포트 사용법</span>
+            <span data-lang="en">Electric Kettle Guide</span>
+            <span data-lang="cn">电热水壶使用指南</span>
+            <span data-lang="jp">電気ケトルの使い方</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <ol>
+          <li><strong>전원 켜기:</strong> 원형 버튼을 한 번 눌러 전원을 켭니다.</li>
+          <li><strong>온도 설정:</strong> 원형 다이얼 버튼을 돌려 희망 온도를 설정합니다.</li>
+          <li><strong>가열 시작:</strong> 원형 버튼을 한 번 더 눌러 가열을 시작합니다.</li>
+        </ol>
+      </div>
+      <div data-lang="en">
+        <ol>
+          <li><strong>Power On:</strong> Press the round button once to turn the kettle on.</li>
+          <li><strong>Temperature:</strong> Turn the circular dial to select your desired water temperature.</li>
+          <li><strong>Start Heating:</strong> Press the round button once more to begin heating.</li>
+        </ol>
+      </div>
+      <div data-lang="cn">
+        <ol>
+          <li><strong>开启电源：</strong> 按一次圆形按钮即可开机。</li>
+          <li><strong>设定温度：</strong> 旋转圆形按钮以设置所需的水温。</li>
+          <li><strong>开始加热：</strong> 再次按下圆形按钮即可开始烧水。</li>
+        </ol>
+      </div>
+      <div data-lang="jp">
+        <ol>
+          <li><strong>電源オン：</strong> 丸いボタンを一度押して電源を入れます。</li>
+          <li><strong>温度設定：</strong> 丸いダイヤルを回して希望の温度を設定します。</li>
+          <li><strong>加熱開始：</strong> もう一度丸いボタンを押すと加熱が始まります。</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 07 -->
+  <article class="step-card" id="step-7">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">🍲</div>
+        <div>
+          <span class="step-num">STEP 07</span>
+          <h2 class="step-title">
+            <span data-lang="ko">전자레인지 사용법</span>
+            <span data-lang="en">Microwave Guide</span>
+            <span data-lang="cn">微波炉使用指南</span>
+            <span data-lang="jp">電子レンジの使い方</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <ol>
+          <li><strong>출력 설정:</strong> ① [출력설정] 버튼을 한 번 눌러 P100(700W)으로 설정합니다.</li>
+          <li><strong>시간 설정:</strong> ⑤ 하단 다이얼을 시계 방향으로 돌려 원하는 조리 시간을 맞춥니다.</li>
+          <li><strong>조리 시작:</strong> ③ [조리시작/+10초] 버튼을 눌러 조리를 시작합니다.</li>
+        </ol>
+        <div class="warn-box">⚠️ 주의: 은박지(알루미늄 호일), 금속 용기, 껍질 있는 날달걀은 절대 넣지 마세요!</div>
+      </div>
+      <div data-lang="en">
+        <ol>
+          <li><strong>Power Level:</strong> Press button ① [Output] once to set to P100 (700W).</li>
+          <li><strong>Set Time:</strong> Turn dial ⑤ clockwise to set your desired heating time.</li>
+          <li><strong>Start:</strong> Press button ③ [Start/+10s] to start heating.</li>
+        </ol>
+        <div class="warn-box">⚠️ Caution: Never put aluminum foil, metal containers, or whole eggs with shells inside!</div>
+      </div>
+      <div data-lang="cn">
+        <ol>
+          <li><strong>功率设置：</strong> 按一次 ① [功率设置] 按钮设为 P100 (700W)。</li>
+          <li><strong>时间设置：</strong> 顺时针转动底部旋钮 ⑤ 设定所需加热时间。</li>
+          <li><strong>开始加热：</strong> 按一下 ③ [开始/+10秒] 按钮启动微波炉。</li>
+        </ol>
+        <div class="warn-box">⚠️ 注意：严禁放入铝箔纸、金属容器及带壳生鸡蛋！</div>
+      </div>
+      <div data-lang="jp">
+        <ol>
+          <li><strong>出力設定：</strong> ① [出力設定] ボタンを一度押して P100 (700W) に設定します。</li>
+          <li><strong>時間設定：</strong> 下部のダイヤル ⑤ を時計回りに回して希望の加熱時間を設定します。</li>
+          <li><strong>調理開始：</strong> ③ [調理開始/+10秒] ボタンを押すと加熱が始まります。</li>
+        </ol>
+        <div class="warn-box">⚠️ 注意：アルミホイル、金属製容器、殻付きの生卵は絶対に入れないでください！</div>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 08 -->
+  <article class="step-card" id="step-8">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">🧺</div>
+        <div>
+          <span class="step-num">STEP 08</span>
+          <h2 class="step-title">
+            <span data-lang="ko">세탁기 & 건조기 사용법</span>
+            <span data-lang="en">Washing Machine & Dryer</span>
+            <span data-lang="cn">洗衣机与烘干机使用指南</span>
+            <span data-lang="jp">洗濯機・乾燥機の使い方</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <p style="margin:10px 0 4px; font-weight:800; color:var(--primary);">▼ 아래쪽: 세탁기 / 위쪽: 건조기 (동일 방식)</p>
+        <ol>
+          <li><strong>전원 켜기:</strong> 전원 버튼을 길게 터치하여 전원을 켭니다.</li>
+          <li><strong>코스 선택:</strong> 중앙 다이얼을 돌려 원하는 세탁/건조 코스를 선택합니다.</li>
+          <li><strong>작동 시작:</strong> 시작/일시정지 버튼을 길게 터치하여 작동을 시작합니다.</li>
+        </ol>
+      </div>
+      <div data-lang="en">
+        <p style="margin:10px 0 4px; font-weight:800; color:var(--primary);">▼ Lower: Washer / Upper: Dryer (Same steps)</p>
+        <ol>
+          <li><strong>Power On:</strong> Press and hold the Power button to turn the machine on.</li>
+          <li><strong>Select Course:</strong> Turn the center dial to choose your desired wash/dry cycle.</li>
+          <li><strong>Start:</strong> Press and hold the Start/Pause button to begin operation.</li>
+        </ol>
+      </div>
+      <div data-lang="cn">
+        <p style="margin:10px 0 4px; font-weight:800; color:var(--primary);">▼ 下方：洗衣机 / 上方：烘干机（操作方式相同）</p>
+        <ol>
+          <li><strong>开启电源：</strong> 长按电源键开启机器。</li>
+          <li><strong>选择程序：</strong> 转动中央旋钮选择所需的洗涤/烘干模式。</li>
+          <li><strong>启动运行：</strong> 长按启动/暂停键即可开始运行。</li>
+        </ol>
+      </div>
+      <div data-lang="jp">
+        <p style="margin:10px 0 4px; font-weight:800; color:var(--primary);">▼ 下段：洗濯機 / 上段：乾燥機（操作方法は共通）</p>
+        <ol>
+          <li><strong>電源オン：</strong> 電源ボタンを長押しして電源を入れます。</li>
+          <li><strong>コース選択：</strong> 中央のダイヤルを回して希望の洗濯・乾燥コースを選択します。</li>
+          <li><strong>運転開始：</strong> スタート/一時停止ボタンを長押しすると運転が始まります。</li>
+        </ol>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 09 -->
+  <article class="step-card" id="step-9">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">✅</div>
+        <div>
+          <span class="step-num">STEP 09</span>
+          <h2 class="step-title">
+            <span data-lang="ko">퇴실 준비 체크리스트</span>
+            <span data-lang="en">Check-out Preparation</span>
+            <span data-lang="cn">退房前准备事项</span>
+            <span data-lang="jp">退室前の準備チェックリスト</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <p style="margin:10px 0 0; font-size:0.84rem; color:var(--text-muted);">항목을 터치하여 퇴실 준비를 체크해 보세요.</p>
+        <ul class="checklist">
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> 사용한 식기류 설거지 완료</li>
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> 전체 조명, 냉난방기 소등 및 창문 단속</li>
+        </ul>
+      </div>
+      <div data-lang="en">
+        <p style="margin:10px 0 0; font-size:0.84rem; color:var(--text-muted);">Tap each item to check off before leaving.</p>
+        <ul class="checklist">
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> Wash all used dishes and kitchenware</li>
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> Turn off lights & A/C, and lock all windows</li>
+        </ul>
+      </div>
+      <div data-lang="cn">
+        <p style="margin:10px 0 0; font-size:0.84rem; color:var(--text-muted);">退房前请点击确认以下事项：</p>
+        <ul class="checklist">
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> 清洗使用过的餐具与厨具</li>
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> 关闭所有灯光、空调地暖并锁好门窗</li>
+        </ul>
+      </div>
+      <div data-lang="jp">
+        <p style="margin:10px 0 0; font-size:0.84rem; color:var(--text-muted);">項目をタップして退室前の確認ができます。</p>
+        <ul class="checklist">
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> 使用した食器類の洗浄</li>
+          <li class="check-item" onclick="toggleCheck(this)"><span class="check-box">✓</span> 照明・冷暖房の消灯および戸締まりの確認</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 10 -->
+  <article class="step-card" id="step-10">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">🧳</div>
+        <div>
+          <span class="step-num">STEP 10</span>
+          <h2 class="step-title">
+            <span data-lang="ko">짐보관실 이용 안내</span>
+            <span data-lang="en">Luggage Storage</span>
+            <span data-lang="cn">行李寄存指南</span>
+            <span data-lang="jp">荷物預かりのご案内</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <ul>
+          <li><strong>이용 시간:</strong> 09:00 ~ 20:00</li>
+          <li><strong>이용 방법:</strong> 1층과 3층에 마련된 자물쇠를 이용하여 짐을 안전하게 보관해 주세요.</li>
+          <li>분실 우려가 있는 <strong>귀중품은 반드시 직접 소지</strong>해 주세요.</li>
+        </ul>
+      </div>
+      <div data-lang="en">
+        <ul>
+          <li><strong>Hours:</strong> 09:00 ~ 20:00</li>
+          <li><strong>How to use:</strong> Please store your luggage securely using the locks available on the 1st and 3rd floors.</li>
+          <li>Please <strong>keep all valuables with you</strong> at all times.</li>
+        </ul>
+      </div>
+      <div data-lang="cn">
+        <ul>
+          <li><strong>开放时间：</strong> 09:00 ~ 20:00</li>
+          <li><strong>使用方法：</strong> 请使用1楼和3楼配备的锁具妥善保管行李。</li>
+          <li><strong>贵重物品请务必随身携带</strong>，以免遗失。</li>
+        </ul>
+      </div>
+      <div data-lang="jp">
+        <ul>
+          <li><strong>利用時間：</strong> 09:00 ~ 20:00</li>
+          <li><strong>利用方法：</strong> 1階および3階に用意された南京錠・ロックを利用して荷物を保管してください。</li>
+          <li><strong>貴重品は必ずご自身で管理</strong>をお願いいたします。</li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <!-- STEP 11 -->
+  <article class="step-card" id="step-11">
+    <button class="step-header" onclick="toggleCard(this)">
+      <div class="step-title-wrap">
+        <div class="step-icon">🚭</div>
+        <div>
+          <span class="step-num">STEP 11</span>
+          <h2 class="step-title">
+            <span data-lang="ko">숙소 이용 규정</span>
+            <span data-lang="en">House Rules</span>
+            <span data-lang="cn">住宿规则</span>
+            <span data-lang="jp">利用規約</span>
+          </h2>
+        </div>
+      </div>
+      <span class="chevron">▼</span>
+    </button>
+    <div class="step-body">
+      <div data-lang="ko">
+        <div class="warn-box" style="margin-top:12px;">
+          • 전 객실 및 건물 내 <strong>절대 금연</strong> (위반 시 특수청소비 및 배상금 부과)<br>
+          • <strong>반려동물 입실 불가</strong>
+        </div>
+      </div>
+      <div data-lang="en">
+        <div class="warn-box" style="margin-top:12px;">
+          • <strong>Strictly Non-Smoking</strong> in all rooms & building (Special cleaning fee applies)<br>
+          • <strong>Pets are not allowed</strong>
+        </div>
+      </div>
+      <div data-lang="cn">
+        <div class="warn-box" style="margin-top:12px;">
+          • 全馆及所有客房<strong>严禁吸烟</strong>（违者将收取高额特殊清洁费）<br>
+          • <strong>禁止携带宠物入住</strong>
+        </div>
+      </div>
+      <div data-lang="jp">
+        <div class="warn-box" style="margin-top:12px;">
+          • 全室および館内<strong>完全禁煙</strong>（違反時は特別清掃費を請求いたします）<br>
+          • <strong>ペットの同伴は不可</strong>です
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <footer class="footer-card">
+    <strong style="color:var(--primary); font-size:1rem;">Thank You & Have a Nice Stay!</strong>
+    <p style="margin:6px 0 0;">
+      <span data-lang="ko">라온스테이 서면에서 편안하고 행복한 여행 되시길 바랍니다.</span>
+      <span data-lang="en">We wish you a wonderful and relaxing stay at Raon Stay Seomyeon.</span>
+      <span data-lang="cn">祝您在釜山西面拉翁民宿度过一段愉快舒适的时光。</span>
+      <span data-lang="jp">ラオンステイ西面で快適で素敵なご滞在になりますように。</span>
+    </p>
+  </footer>
+</main>
+
+<!-- Floating Bottom Bar -->
+<div class="floating-bar">
+  <div class="floating-inner">
+    <a href="tel:+821025960645" class="call-btn">
+      <span data-lang="ko">📞 호스트 긴급 연락 (+82 10-2596-0645)</span>
+      <span data-lang="en">📞 Emergency Contact (+82 10-2596-0645)</span>
+      <span data-lang="cn">📞 紧急联系电话 (+82 10-2596-0645)</span>
+      <span data-lang="jp">📞 緊急連絡先 (+82 10-2596-0645)</span>
+    </a>
+    <button class="top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" aria-label="Scroll to top">▲ TOP</button>
+  </div>
+</div>
+
+<script>
+  // Language Switcher
+  function setLang(lang, btn) {
+    document.body.className = 'lang-' + lang;
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    try { localStorage.setItem('raonstay_lang', lang); } catch (e) {}
+  }
+
+  // Auto-detect browser language on first load
+  (function initLang() {
+    let saved = null;
+    try { saved = localStorage.getItem('raonstay_lang'); } catch (e) {}
+    if (!saved) {
+      const navLang = (navigator.language || '').toLowerCase();
+      if (navLang.startsWith('ja')) saved = 'jp';
+      else if (navLang.startsWith('zh')) saved = 'cn';
+      else if (navLang.startsWith('en')) saved = 'en';
+      else saved = 'ko';
+    }
+    const targetBtn = Array.from(document.querySelectorAll('.lang-btn')).find(b =>
+      b.getAttribute('onclick').includes("'" + saved + "'")
+    );
+    if (targetBtn) setLang(saved, targetBtn);
+  })();
+
+  // Accordion Toggle
+  function toggleCard(headerBtn) {
+    const card = headerBtn.closest('.step-card');
+    card.classList.toggle('open');
+  }
+
+  // Copy Wi-Fi Password
+  function copyWifi() {
+    const pw = document.getElementById('wifi-pw').innerText;
+    const btn = document.getElementById('copy-wifi-btn');
+    navigator.clipboard.writeText(pw).then(() => {
+      const origHTML = btn.innerHTML;
+      btn.classList.add('copied');
+      btn.innerHTML = '✅ Copied! (' + pw + ')';
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = origHTML;
+      }, 2200);
+    }).catch(() => {
+      alert('Wi-Fi Password: ' + pw);
+    });
+  }
+
+  // Interactive Checklist
+  function toggleCheck(item) {
+    item.classList.toggle('checked');
+  }
+</script>
+</body>
+</html>
